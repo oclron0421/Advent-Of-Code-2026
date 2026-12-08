@@ -1,3 +1,5 @@
+from pathlib import Path 
+
 def numList(filename):
     nums = []
     with open(filename, "r") as file: 
@@ -14,18 +16,14 @@ def getNumCounts(numList):
             numCounts[num]+=1
     return numCounts
 
-def getProduct(numCounts):
-    nums=list(numCounts)
+def getHighestProduct(numCounts):
     firstNum=secondNum=thirdNum=None 
-    print(numCounts)
     for num in numCounts: 
-         print([firstNum,secondNum, thirdNum])
          if firstNum==None or numCounts[num]>numCounts[firstNum]: 
             thirdNum=secondNum
             secondNum=firstNum 
             firstNum=num
          elif secondNum == None or numCounts[num]>numCounts[secondNum]: 
-            print("this condition is invoked")
             thirdNum=secondNum 
             secondNum=num
          elif thirdNum == None or numCounts[num]>numCounts[thirdNum]: 
@@ -33,11 +31,28 @@ def getProduct(numCounts):
         
     return int(firstNum)*int(secondNum)*int(thirdNum)
 
+def getLowestProduct(numCounts):
+    firstNum=secondNum=thirdNum=None 
+    for num in numCounts: 
+        if firstNum==None or numCounts[num]<numCounts[firstNum]:
+            thirdNum=secondNum 
+            secondNum=firstNum 
+            firstNum=num 
+        elif secondNum==None or numCounts[num]<numCounts[secondNum]:
+            thirdNum=secondNum
+            secondNum=num 
+        elif thirdNum==None or numCounts[num]<numCounts[thirdNum]:
+            thirdNum=num
+    return int(firstNum)*int(secondNum)*int(thirdNum)
+    
+
 def main():
     # code goes here 
-    nums=numList(r"C:\Code Projects\AOC2026\Day1\input.txt")
+    input_path = Path(__file__).parent / "input.txt"
+    nums = numList(input_path)
     numCounts=getNumCounts(nums)
-    print(getProduct(numCounts))
+    print(getHighestProduct(numCounts))
+    print(getLowestProduct(numCounts))
 
     
 
